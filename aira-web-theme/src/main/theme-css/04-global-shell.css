@@ -173,6 +173,21 @@
   font-style: italic;
 }
 
+.aira-search-option[aria-disabled="true"] {
+  color: var(--aira-text-secondary);
+  cursor: default;
+}
+
+.aira-search-option[aria-disabled="true"]:hover,
+.aira-search-option[aria-disabled="true"]:focus,
+.aira-search-option[aria-disabled="true"][aria-selected="true"] {
+  background: transparent;
+}
+
+.aira-search-option[aria-disabled="true"] .aira-search-option__title {
+  font-weight: 500;
+}
+
 .aira-search-option--action {
   border-top: 1px solid var(--aira-border-subtle);
   color: var(--aira-link);

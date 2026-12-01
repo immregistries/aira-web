@@ -732,6 +732,7 @@ public class DemoServlet extends HttpServlet {
       out.println("      <section class=\"aira-alert aira-alert--info\"><p class=\"aira-alert__title\">Information alert</p><p>Alerts use pale semantic surfaces and a strong left border.</p></section>");
       renderToastExample(out);
       renderCodeBlockExample(out);
+      renderStatExample(out);
       renderFeaturedCards(out);
       renderTopicChoices(out);
       renderMeetings(out);
@@ -765,6 +766,26 @@ public class DemoServlet extends HttpServlet {
     out.println("          toast.addEventListener('focusout', function (event) { if (!toast.contains(event.relatedTarget)) { startTimer(); } });");
     out.println("        }());");
     out.println("      </script>");
+  }
+
+  private static void renderStatExample(PrintWriter out) {
+    out.println("      <section class=\"aira-section-card\" aria-labelledby=\"stat-title\">");
+    out.println("        <div class=\"aira-section-card__header\"><h2 class=\"aira-section-card__title\" id=\"stat-title\">Linked stats</h2></div>");
+    out.println("        <div class=\"aira-section-card__body aira-stack\">");
+    out.println("          <p class=\"aira-muted\">A count stacked over a short label. Each figure links to the filtered list.</p>");
+    out.println("          <div class=\"aira-cluster\">");
+    stat(out, "3", "Open");
+    stat(out, "12", "Disposed");
+    stat(out, "41", "Closed");
+    stat(out, "0", "Flags");
+    out.println("          </div>");
+    out.println("        </div>");
+    out.println("      </section>");
+  }
+
+  private static void stat(PrintWriter out, String value, String label) {
+    out.println("            <a class=\"aira-stat\" href=\"#stat-" + escapeHtml(label.toLowerCase()) + "\"><span class=\"aira-stat__value\">"
+        + escapeHtml(value) + "</span><span class=\"aira-stat__label\">" + escapeHtml(label) + "</span></a>");
   }
 
   private static void renderCodeBlockExample(PrintWriter out) {
@@ -813,6 +834,7 @@ public class DemoServlet extends HttpServlet {
     out.println("            <div class=\"aira-search-listbox\" id=\"component-search-listbox\" role=\"listbox\">");
     out.println("              <div class=\"aira-search-group\" role=\"group\" aria-label=\"Topics\"><p class=\"aira-search-group__label\">Topics</p>");
     out.println("                <a class=\"aira-search-option\" id=\"component-search-option-1\" role=\"option\" href=\"#topic\"><span class=\"aira-search-option__title\"><mark>Certificate</mark> Management</span><span class=\"aira-search-option__meta\">Emerging Standards &middot; Gathering Information</span></a>");
+    out.println("                <div class=\"aira-search-option\" id=\"component-search-option-3\" role=\"option\" aria-disabled=\"true\"><span class=\"aira-search-option__title\"><mark>Certificate</mark> Revocation</span><span class=\"aira-search-option__meta\">Already following</span></div>");
     out.println("              </div>");
     out.println("              <div class=\"aira-search-group\" role=\"group\" aria-label=\"Upcoming meetings\"><p class=\"aira-search-group__label\">Upcoming meetings</p>");
     out.println("                <a class=\"aira-search-option\" id=\"component-search-option-2\" role=\"option\" aria-selected=\"true\" href=\"#meeting\"><span class=\"aira-search-option__title\">Immunization Focus Group</span><span class=\"aira-search-option__meta\">Aug 14, 2026 &middot; 9:25 AM MDT &middot; Emerging Standards</span><span class=\"aira-search-option__match\">Agenda match: <span class=\"aira-text-highlight\">Certificate</span> Management</span></a>");
