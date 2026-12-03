@@ -60,7 +60,7 @@ public class DemoServlet extends HttpServlet {
         .addGlobalAction("PHACT topic", "/topic", "tertiary")
         .account(new AiraAccountConfig("Nathan Bunker", "Account", "/signin"))
         .environment(new AiraEnvironmentConfig("Local", "Local development environment"))
-        .context(new AiraContextConfig("Emerging Standards for Immunizations", List.of(
+        .context(new AiraContextConfig("Emerging Standards for Immunizations", "/", List.of(
             new AiraNavigationItem("Workspace", "/", "home".equals(active)),
             new AiraNavigationItem("Topics", "/topic", "topics".equals(active)),
             new AiraNavigationItem("Meetings", "/management", "meetings".equals(active)),

@@ -201,7 +201,13 @@ public final class AiraPage {
     contextConfig.ifPresent(context -> {
       writer.println("  <section class=\"aira-context-header\" aria-label=\"Context\">");
       writer.println("    <div class=\"aira-context-inner\">");
-      writer.println("      <p class=\"aira-context-title\">" + HtmlEscaper.escapeText(context.title()) + "</p>");
+      String title = HtmlEscaper.escapeText(context.title());
+      if (context.titleHref() == null) {
+        writer.println("      <p class=\"aira-context-title\">" + title + "</p>");
+      } else {
+        writer.println("      <p class=\"aira-context-title\"><a class=\"aira-context-title__link\" href=\""
+            + HtmlEscaper.escapeAttribute(resolvePath(context.titleHref())) + "\">" + title + "</a></p>");
+      }
       if (!context.navigationItems().isEmpty()) {
         writer.println("      <nav class=\"aira-context-nav\" aria-label=\"Context navigation\">");
         for (AiraNavigationItem item : context.navigationItems()) {
@@ -402,6 +408,15 @@ public final class AiraPage {
     /** Adds a contextual navigation item, creating an unnamed context is intentionally not supported. */
     public Builder context(String title, List<AiraNavigationItem> navigationItems) {
       this.contextConfig = new AiraContextConfig(title, navigationItems);
+      return this;
+    }
+
+    /**
+     * Sets a contextual title that links to {@code titleHref} (usually the context's home page),
+     * with contextual navigation. A null or blank {@code titleHref} renders a plain-text title.
+     */
+    public Builder context(String title, String titleHref, List<AiraNavigationItem> navigationItems) {
+      this.contextConfig = new AiraContextConfig(title, titleHref, navigationItems);
       return this;
     }
 

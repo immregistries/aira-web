@@ -2,6 +2,7 @@ package org.immregistries.aira.web;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -90,6 +91,37 @@ class AiraPageTest {
     assertTrue(html.contains("Emerging Standards"));
     assertTrue(html.contains("href=\"/\" aria-current=\"page\">Home</a>"));
     assertTrue(html.contains("href=\"/topics\">Topics</a>"));
+  }
+
+  @Test
+  void contextTitleIsPlainTextWithoutTitleHref() {
+    String html = render(pageBuilder()
+        .context("Emerging Standards", List.of(new AiraNavigationItem("Home", "/", true)))
+        .build());
+
+    assertTrue(html.contains("<p class=\"aira-context-title\">Emerging Standards</p>"));
+    assertFalse(html.contains("aira-context-title__link"));
+  }
+
+  @Test
+  void contextTitleLinksWhenTitleHrefIsSupplied() {
+    String html = render(pageBuilder()
+        .contextPath("/demo")
+        .context("Space <One>", "/spaces/one/topics?x=\"&",
+            List.of(new AiraNavigationItem("Home", "/", true)))
+        .build());
+
+    assertTrue(html.contains("<p class=\"aira-context-title\"><a class=\"aira-context-title__link\" "
+        + "href=\"/demo/spaces/one/topics?x=&quot;&amp;\">Space &lt;One&gt;</a></p>"));
+  }
+
+  @Test
+  void blankContextTitleHrefRendersPlainText() {
+    AiraContextConfig config = new AiraContextConfig("Workspace", "  ", List.of());
+    String html = render(pageBuilder().context(config).build());
+
+    assertNull(config.titleHref());
+    assertTrue(html.contains("<p class=\"aira-context-title\">Workspace</p>"));
   }
 
   @Test

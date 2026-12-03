@@ -95,7 +95,7 @@ Use concise alt text that identifies the organization, such as `American Immuniz
 
 The shared CSS includes:
 
-- Two-level shell: global header, identity, search, actions, account area, environment badge, contextual title/navigation.
+- Two-level shell: global header, identity, search, actions, account area, environment badge, contextual title (optionally linked to the context home) and navigation.
 - Header search suggestion popovers with grouped option rows, action rows, status rows, and matched-term highlighting.
 - Layout primitives: standard/narrow/wide containers, stacks, clusters, responsive grids, card grids, sidebar layouts, right-rail layouts, split layouts, toolbars, reading width.
 - Buttons and action areas: primary, secondary, tertiary, success, danger, ghost, link, small, icon-compatible, grouped, responsive, and sticky actions.
