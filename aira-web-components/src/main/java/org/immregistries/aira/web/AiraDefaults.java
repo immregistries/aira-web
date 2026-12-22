@@ -8,6 +8,12 @@ public final class AiraDefaults {
   /** Public resource path for the shared AIRA stylesheet. */
   public static final String STYLESHEET_PATH = "/aira/css/aira.css";
 
+  /**
+   * Public resource path for the {@code aira-map} description popover script. Add it to pages that
+   * show the map with {@link AiraPage.Builder#addSharedScript(String)}.
+   */
+  public static final String MAP_SCRIPT_PATH = "/aira/js/aira-map.js";
+
   /** Public resource path for the packaged default horizontal AIRA logo. */
   public static final String DEFAULT_LOGO_PATH = "/aira/images/AIRA_2018Logo_BlueGreen_Hor.png";
 

@@ -40,6 +40,19 @@
     overflow-wrap: anywhere;
   }
 
+  .aira-map-card {
+    break-inside: avoid;
+  }
+
+  .aira-map-card__description {
+    display: block;
+    overflow: visible;
+  }
+
+  .aira-map-card .aira-map-card__popover {
+    display: none !important;
+  }
+
   .aira-table--sticky-header thead th {
     position: static;
   }

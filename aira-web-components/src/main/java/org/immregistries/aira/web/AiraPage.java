@@ -4,8 +4,10 @@ import java.io.PrintWriter;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Renders the reusable AIRA HTML document shell around application-generated content.
@@ -25,6 +27,7 @@ public final class AiraPage {
   private final Optional<String> identityHref;
   private final Optional<AiraLogo> logo;
   private final List<String> localStylesheets;
+  private final List<String> sharedScripts;
   private final List<AiraActionItem> globalActions;
   private final Optional<AiraSearchConfig> searchConfig;
   private final Optional<AiraAccountConfig> accountConfig;
@@ -45,6 +48,7 @@ public final class AiraPage {
     this.identityHref = Validation.optionalText(builder.identityHref);
     this.logo = Optional.ofNullable(builder.logo);
     this.localStylesheets = List.copyOf(builder.localStylesheets);
+    this.sharedScripts = List.copyOf(builder.sharedScripts);
     this.globalActions = List.copyOf(builder.globalActions);
     this.searchConfig = Optional.ofNullable(builder.searchConfig);
     this.accountConfig = Optional.ofNullable(builder.accountConfig);
@@ -75,11 +79,15 @@ public final class AiraPage {
     writer.println("  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">");
     writer.println("  <title>" + HtmlEscaper.escapeText(documentTitle) + "</title>");
     writer.println("  <link rel=\"stylesheet\" href=\""
-        + HtmlEscaper.escapeAttribute(versionedStylesheetPath(AiraDefaults.STYLESHEET_PATH, AiraWebVersion.get()))
+        + HtmlEscaper.escapeAttribute(versionedPath(AiraDefaults.STYLESHEET_PATH, AiraWebVersion.get()))
         + "\">");
     for (String stylesheet : localStylesheets) {
       writer.println("  <link rel=\"stylesheet\" href=\""
-          + HtmlEscaper.escapeAttribute(versionedStylesheetPath(stylesheet, applicationVersion)) + "\">");
+          + HtmlEscaper.escapeAttribute(versionedPath(stylesheet, applicationVersion)) + "\">");
+    }
+    for (String script : sharedScripts) {
+      writer.println("  <script src=\""
+          + HtmlEscaper.escapeAttribute(versionedPath(script, AiraWebVersion.get())) + "\" defer></script>");
     }
     writer.println("</head>");
     writer.println("<body>");
@@ -240,10 +248,10 @@ public final class AiraPage {
   }
 
   /**
-   * Resolves a same-origin stylesheet path and appends a {@code v} query parameter so a new release
+   * Resolves a same-origin stylesheet or script path and appends a {@code v} query parameter so a new release
    * gets a new URL and browsers do not keep using a cached copy. Absolute URLs are left unchanged.
    */
-  private String versionedStylesheetPath(String path, String version) {
+  private String versionedPath(String path, String version) {
     String resolved = resolvePath(path);
     if (resolved.startsWith("http://") || resolved.startsWith("https://")) {
       return resolved;
@@ -287,6 +295,7 @@ public final class AiraPage {
     private String identityHref;
     private AiraLogo logo;
     private final List<String> localStylesheets = new ArrayList<>();
+    private final Set<String> sharedScripts = new LinkedHashSet<>();
     private final List<AiraActionItem> globalActions = new ArrayList<>();
     private AiraSearchConfig searchConfig;
     private AiraAccountConfig accountConfig;
@@ -366,6 +375,16 @@ public final class AiraPage {
     /** Adds a local stylesheet to render after the shared AIRA stylesheet. */
     public Builder addLocalStylesheet(String stylesheetPath) {
       this.localStylesheets.add(Validation.requireText(stylesheetPath, "stylesheetPath"));
+      return this;
+    }
+
+    /**
+     * Adds a script shipped with AIRA Web, such as {@link AiraDefaults#MAP_SCRIPT_PATH}. It is loaded
+     * with {@code defer} and its URL carries the AIRA Web release version. Adding the same script
+     * twice loads it once.
+     */
+    public Builder addSharedScript(String scriptPath) {
+      this.sharedScripts.add(Validation.requireText(scriptPath, "scriptPath"));
       return this;
     }
 

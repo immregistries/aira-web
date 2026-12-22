@@ -38,6 +38,25 @@ class AiraPageTest {
   }
 
   @Test
+  void sharedScriptIsDeferredVersionedAndLoadedOnce() {
+    String html = render(pageBuilder()
+        .contextPath("/demo")
+        .addSharedScript(AiraDefaults.MAP_SCRIPT_PATH)
+        .addSharedScript(AiraDefaults.MAP_SCRIPT_PATH)
+        .build());
+
+    String tag = "<script src=\"/demo/aira/js/aira-map.js?v=" + AiraWebVersion.get() + "\" defer></script>";
+    assertTrue(html.contains(tag));
+    assertEquals(html.indexOf(tag), html.lastIndexOf(tag));
+    assertTrue(html.indexOf(tag) < html.indexOf("</head>"));
+  }
+
+  @Test
+  void noScriptIsRenderedByDefault() {
+    assertFalse(render(pageBuilder().build()).contains("<script"));
+  }
+
+  @Test
   void localStylesheetUrlsCarryTheApplicationVersion() {
     String html = render(AiraPage.builder()
         .applicationName("Hub")

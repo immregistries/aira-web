@@ -718,6 +718,7 @@ public class DemoServlet extends HttpServlet {
       throws IOException {
     AiraPage page = shell(request, "Component Reference", "components")
         .addLocalStylesheet("/css/application.css")
+        .addSharedScript(AiraDefaults.MAP_SCRIPT_PATH)
         .build();
     try (PrintWriter out = response.getWriter()) {
       page.writeStart(out);
@@ -733,12 +734,83 @@ public class DemoServlet extends HttpServlet {
       renderToastExample(out);
       renderCodeBlockExample(out);
       renderStatExample(out);
+      renderMapExample(out);
       renderFeaturedCards(out);
       renderTopicChoices(out);
       renderMeetings(out);
       out.println("    </div>");
       page.writeEnd(out);
     }
+  }
+
+  private static void renderMapExample(PrintWriter out) {
+    String longDescription = "Working space for technical assistance on a multi-year modernization: "
+        + "current-state review, requirements, vendor questions, data migration planning, interface "
+        + "testing, and rollout support. Meeting notes, open questions, and decisions are kept here so "
+        + "everyone on the project works from the same record. Topics move to a public space once the "
+        + "material is ready to share with the wider community and the project team has reviewed it for "
+        + "accuracy, tone, and anything that should stay private.";
+    out.println("      <section class=\"aira-section-card\" aria-labelledby=\"map-title\">");
+    out.println("        <div class=\"aira-section-card__header\"><h2 class=\"aira-section-card__title\" id=\"map-title\">Grouped card map</h2></div>");
+    out.println("        <div class=\"aira-section-card__body aira-stack\">");
+    out.println("          <div class=\"aira-map\">");
+    mapRegion(out, 1, "About", new String[][] {
+        {"About This Work", "The shared foundation every other space builds on: purpose, scope, roles, and how to take part.", "private"}});
+    mapRegion(out, 2, "Operations", new String[][] {
+        {"Business Operations", "Business operations topics: planning, budgets, contracts, and internal process improvements.", "private"},
+        {"Application Testing", "Space for staff and invited partners to try new features before they are released to everyone.", "private"}});
+    mapRegion(out, 3, "Growth", new String[][] {
+        {"Opportunity Nursery", "Internal strategic opportunity review and leadership discussion for ideas that are still forming.", "private"},
+        {"Funding Diversification", "How the organization finds new work and new funding sources, and what has been learned so far.", "private"},
+        {"Funding Proposals", longDescription, "private"}});
+    mapRegion(out, 4, "Programs and Services", new String[][] {
+        {"Conformance", "HL7 Conformance Work Group", ""},
+        {"Emerging Standards", "Interoperability topics that may be important to the immunization community in the coming years.", ""},
+        {"Immunization Vocabularies Collaborative (IVC)", "Public space for the work of the collaborative, including shared vocabulary practices.", ""},
+        {"Code System Catalog", "Catalog of the code systems the collaborative identifies and manages, with owners and status.", ""},
+        {"Building Bridges", longDescription, ""}});
+    mapRegion(out, 5, "Engagements", new String[][] {
+        {"National Partner", "Private partner space", "private"},
+        {"School Immunization", "Working space for partners on school immunization data exchange and reporting requirements.", "private"},
+        {"IIS Modernization", longDescription, "private"}});
+    mapRegion(out, 0, "Other", new String[][] {
+        {"Guide Review", longDescription, ""}});
+    out.println("          </div>");
+    out.println("          <h3 class=\"aira-subsection-title\">Cards without regions</h3>");
+    out.println("          <div class=\"aira-map__cards\">");
+    mapCard(out, "map-plain-1", "Conformance", "HL7 Conformance Work Group", false);
+    mapCard(out, "map-plain-2", "Emerging Standards", "Interoperability topics that may be important to the immunization community in the coming years, gathered from partners and standards groups.", false);
+    mapCard(out, "map-plain-3", "Building Bridges", longDescription, false);
+    out.println("          </div>");
+    out.println("        </div>");
+    out.println("      </section>");
+  }
+
+  private static void mapRegion(PrintWriter out, int color, String title, String[][] cards) {
+    String id = "map-region-" + color;
+    out.println("            <section class=\"aira-map__region" + (color > 0 ? " aira-map__region--" + color : "")
+        + "\" style=\"--aira-map-span: " + cards.length + "\" aria-labelledby=\"" + id + "\">");
+    out.println("              <h3 class=\"aira-map__title\" id=\"" + id + "\">" + escapeHtml(title) + "</h3>");
+    out.println("              <div class=\"aira-map__cards\">");
+    for (int i = 0; i < cards.length; i++) {
+      mapCard(out, id + "-" + (i + 1), cards[i][0], cards[i][1], "private".equals(cards[i][2]));
+    }
+    out.println("              </div>");
+    out.println("            </section>");
+  }
+
+  private static void mapCard(PrintWriter out, String id, String title, String description, boolean isPrivate) {
+    String lock = isPrivate
+        ? " <svg class=\"aira-map-card__lock\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\">"
+            + "<path d=\"M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z\"/></svg>"
+            + "<span class=\"aira-visually-hidden\">Private</span>"
+        : "";
+    out.println("                <a class=\"aira-map-card\" href=\"#" + id + "\" aria-labelledby=\"" + id
+        + "-title\" aria-describedby=\"" + id + "-description\"><span class=\"aira-map-card__title\" id=\"" + id
+        + "-title\">" + escapeHtml(title) + lock + "</span><span class=\"aira-map-card__description\" id=\"" + id
+        + "-description\">" + escapeHtml(description)
+        + "</span><span class=\"aira-map-card__popover\" aria-hidden=\"true\">" + escapeHtml(description)
+        + "</span></a>");
   }
 
   private static void renderToastExample(PrintWriter out) {

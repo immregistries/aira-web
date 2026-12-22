@@ -116,6 +116,15 @@
 }
 
 @media (max-width: 36rem) {
+  .aira-map__region {
+    flex-basis: 100%;
+  }
+
+  .aira-map-card,
+  .aira-main a.aira-map-card {
+    min-height: 0;
+  }
+
   .aira-toast-region {
     right: 50%;
     bottom: var(--aira-space-4);

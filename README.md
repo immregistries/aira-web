@@ -8,7 +8,7 @@ The shared stylesheet is for dense AIRA technical applications: collaboration wo
 
 ## Modules
 
-- `aira-web-theme` - JAR containing shared static resources under `META-INF/resources/aira/`, including `META-INF/resources/aira/css/aira.css` and the default AIRA logo image.
+- `aira-web-theme` - JAR containing shared static resources under `META-INF/resources/aira/`, including `META-INF/resources/aira/css/aira.css`, the grouped card map script, and the default AIRA logo image.
 - `aira-web-components` - plain Java JAR for rendering the document head, shared stylesheet links, global header, optional contextual header/navigation, main content opening, and required footer.
 - `aira-web-demo` - WAR demonstrating a servlet-only application that consumes `aira-web-components`; it does not copy the shared theme CSS.
 - `docs/` - standards, adoption guidance, and component usage guidance.
@@ -75,6 +75,7 @@ These resource paths are intended for downstream applications to reference throu
 | Resource | Path | Contract |
 |---|---|---|
 | Shared stylesheet | `/aira/css/aira.css` | Public, stable first-release path. Also available as `AiraDefaults.STYLESHEET_PATH`. |
+| Grouped card map script | `/aira/js/aira-map.js` | Public path, needed only by pages that use `aira-map`. Also available as `AiraDefaults.MAP_SCRIPT_PATH`. |
 | Default horizontal AIRA logo | `/aira/images/AIRA_2018Logo_BlueGreen_Hor.png` | Public first-release path for the packaged default logo. Also available as `AiraDefaults.DEFAULT_LOGO_PATH`. Filename may change only with a documented breaking release. |
 
 When using `aira-web-components`, prefer the constants in `AiraDefaults` rather than hard-coding these paths.
@@ -104,6 +105,7 @@ The shared CSS includes:
 - Panels, cards, elevated cards, interactive cards, section cards, choice rows, resource-card structure, and empty states.
 - Event lists for meetings, workshops, webinars, and other dated events.
 - Topic-page primitives: topic headers, metadata chips, status cards, figures, outcomes, compact meeting rows, relationship rows, resources, recently viewed entries, topic detail strips, and linked stat figures.
+- Grouped card map: colored regions of linked cards, with the full description on hover or keyboard focus.
 - Tables with panels, semantic accent-panel variants, light default headers, optional branded headers, sortable-heading styles, sticky headers, empty states, overflow wrappers, and compact density.
 - Preformatted code blocks for raw payloads such as JSON, HL7 messages, API responses, and logs.
 - Native dialog surface styling for bounded modal prompts using the HTML `<dialog>` element.
@@ -113,7 +115,7 @@ The Java component layer intentionally remains small. It renders the shared shel
 
 ## Application-Specific Behavior
 
-AIRA Web does not provide JavaScript behavior, menus, bottom sheets, drag-and-drop boards, data grids, authentication/session handling, or domain-specific workflows. Applications remain responsible for:
+Apart from the small popover script for the grouped card map, AIRA Web does not provide JavaScript behavior. It does not provide menus, bottom sheets, drag-and-drop boards, data grids, authentication/session handling, or domain-specific workflows. Applications remain responsible for:
 
 - Business rules and page-specific HTML.
 - Form processing and validation.
@@ -124,4 +126,4 @@ AIRA Web does not provide JavaScript behavior, menus, bottom sheets, drag-and-dr
 ## Known Missing Items
 
 - Local Open Sans font packaging is not implemented yet. The CSS uses `"Open Sans", Arial, sans-serif` without a runtime network dependency.
-- Bottom sheets, menus, and shared JavaScript behavior are intentionally deferred.
+- Bottom sheets, menus, and further shared JavaScript behavior are intentionally deferred.

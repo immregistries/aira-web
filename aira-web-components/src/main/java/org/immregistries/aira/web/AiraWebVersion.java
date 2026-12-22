@@ -6,7 +6,8 @@ import java.util.Properties;
 
 /**
  * The AIRA Web release version, read from a properties file stamped into the components jar at build
- * time. Used to version the shared stylesheet URL so browsers fetch a fresh copy after each release.
+ * time. Used to version shared stylesheet and script URLs so browsers fetch a fresh copy after each
+ * release.
  */
 public final class AiraWebVersion {
 
