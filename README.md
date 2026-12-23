@@ -107,6 +107,7 @@ The shared CSS includes:
 - Topic-page primitives: topic headers, metadata chips, status cards, figures, outcomes, compact meeting rows, relationship rows, resources, recently viewed entries, topic detail strips, and linked stat figures.
 - Grouped card map: colored regions of linked cards, with the full description on hover or keyboard focus.
 - Tables with panels, semantic accent-panel variants, light default headers, optional branded headers, sortable-heading styles, sticky headers, empty states, overflow wrappers, and compact density.
+- Action menus for less common row actions, using the native `popover` attribute.
 - Preformatted code blocks for raw payloads such as JSON, HL7 messages, API responses, and logs.
 - Native dialog surface styling for bounded modal prompts using the HTML `<dialog>` element.
 - Alerts, toast notifications, management layout helpers, footer, and small utilities.
@@ -115,7 +116,7 @@ The Java component layer intentionally remains small. It renders the shared shel
 
 ## Application-Specific Behavior
 
-Apart from the small popover script for the grouped card map, AIRA Web does not provide JavaScript behavior. It does not provide menus, bottom sheets, drag-and-drop boards, data grids, authentication/session handling, or domain-specific workflows. Applications remain responsible for:
+Apart from the small popover script for the grouped card map, AIRA Web does not provide JavaScript behavior. The action menu uses the native `popover` attribute. AIRA Web does not provide menus with arrow-key navigation, bottom sheets, drag-and-drop boards, data grids, authentication/session handling, or domain-specific workflows. Applications remain responsible for:
 
 - Business rules and page-specific HTML.
 - Form processing and validation.
@@ -126,4 +127,4 @@ Apart from the small popover script for the grouped card map, AIRA Web does not 
 ## Known Missing Items
 
 - Local Open Sans font packaging is not implemented yet. The CSS uses `"Open Sans", Arial, sans-serif` without a runtime network dependency.
-- Bottom sheets, menus, and further shared JavaScript behavior are intentionally deferred.
+- Bottom sheets, menus with arrow-key navigation, and further shared JavaScript behavior are intentionally deferred.

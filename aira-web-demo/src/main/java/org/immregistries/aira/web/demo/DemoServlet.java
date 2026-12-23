@@ -379,6 +379,7 @@ public class DemoServlet extends HttpServlet {
       out.println("    <div class=\"aira-container--wide aira-stack\">");
       out.println("      <header><h1 class=\"aira-page-title\">Tables</h1><p class=\"aira-page-intro\">Standard table patterns for dense AIRA technical applications. Tables remain semantic, preserve columns, and use horizontal scrolling when content needs more width.</p></header>");
       renderCompactTable(out);
+      renderActionMenuTable(out);
       renderBodyRowHeaderTable(out);
       renderTopicsUnderReviewTable(out);
       renderTopicMatrixTable(out);
@@ -401,6 +402,34 @@ public class DemoServlet extends HttpServlet {
     out.println("          <tr><td><label class=\"aira-check\"><input type=\"checkbox\" checked><span class=\"aira-visually-hidden\">Include Jordan Lee</span></label></td><th scope=\"row\" class=\"aira-table__cell--primary\">Jordan Lee</th><td><select class=\"aira-select\" aria-label=\"Role for Jordan Lee\"><option>Participant</option><option selected>Facilitator</option></select></td><td><span class=\"aira-badge aira-badge--info\">Invited</span></td><td class=\"aira-table__cell--actions\"><button class=\"aira-button aira-button--secondary\" type=\"button\">Remove</button></td></tr>");
     out.println("        </tbody></table></div>");
     out.println("      </section>");
+  }
+
+  private static void renderActionMenuTable(PrintWriter out) {
+    out.println("      <section class=\"aira-table-panel\" aria-labelledby=\"menu-table-title\">");
+    out.println("        <div class=\"aira-table-panel__header\"><div><h2 class=\"aira-table-panel__title\" id=\"menu-table-title\">Row action menu</h2><p class=\"aira-table-panel__description\">One main action per row, with the less common actions in a menu.</p></div></div>");
+    out.println("        <div class=\"aira-table-wrap\"><table class=\"aira-table\"><caption class=\"aira-visually-hidden\">Agenda items with action menus</caption><thead><tr><th scope=\"col\">Agenda item</th><th scope=\"col\">Presenter</th><th scope=\"col\">Status</th><th scope=\"col\" class=\"aira-table__cell--actions\"><span class=\"aira-visually-hidden\">Actions</span></th></tr></thead><tbody>");
+    actionMenuRow(out, 1, "Welcome", "Avery Morgan");
+    actionMenuRow(out, 2, "Transport retry policy", "Jordan Lee");
+    actionMenuRow(out, 3, "Next steps", "Sam Rivera");
+    out.println("        </tbody></table></div>");
+    out.println("      </section>");
+  }
+
+  private static void actionMenuRow(PrintWriter out, int number, String title, String presenter) {
+    String menuId = "agenda-menu-" + number;
+    out.println("          <tr><th scope=\"row\" class=\"aira-table__cell--primary\">" + escapeHtml(title) + "</th><td>"
+        + escapeHtml(presenter)
+        + "</td><td><span class=\"aira-badge aira-badge--info\">Proposed</span></td><td class=\"aira-table__cell--actions\">"
+        + "<button class=\"aira-button aira-button--success aira-button--small\" type=\"button\" aria-label=\"Accept "
+        + escapeHtml(title) + "\">Accept</button> "
+        + "<button class=\"aira-button aira-button--tertiary aira-button--small\" type=\"button\" popovertarget=\"" + menuId
+        + "\" title=\"More actions\" aria-label=\"More actions for " + escapeHtml(title) + "\">&#8943;</button>"
+        + "<div class=\"aira-menu\" id=\"" + menuId + "\" popover>"
+        + "<button class=\"aira-button aira-button--ghost aira-button--small\" type=\"button\">Needs revision</button>"
+        + "<button class=\"aira-button aira-button--ghost aira-button--small\" type=\"button\">Postponed</button>"
+        + "<button class=\"aira-button aira-button--ghost aira-button--small\" type=\"button\">Cancelled</button>"
+        + "<a class=\"aira-button aira-button--ghost aira-button--small\" href=\"#menu-table-title\">View history</a>"
+        + "</div></td></tr>");
   }
 
   private static void renderBodyRowHeaderTable(PrintWriter out) {

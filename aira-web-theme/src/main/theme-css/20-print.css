@@ -5,6 +5,7 @@
   .aira-context-header,
   .aira-sticky-actions,
   .aira-right-rail,
+  .aira-menu,
   .aira-toast-region {
     display: none !important;
   }
