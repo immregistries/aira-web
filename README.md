@@ -103,6 +103,7 @@ The shared CSS includes:
 - Forms: form containers, field rows, fieldsets, native checkboxes/radios, search fields, switches, segmented/rating/chip controls, inline forms, action areas, help, errors, and error summaries.
 - Badges, tags, status text, and status dots, including subtle, outline, info, success, warning, and danger badge variants.
 - Panels, cards, elevated cards, interactive cards, section cards, choice rows, resource-card structure, and empty states.
+- Folding panels: a native `<details>` panel with a summary line for a title or several facts, a badge, and a link.
 - Event lists for meetings, workshops, webinars, and other dated events.
 - Topic-page primitives: topic headers, metadata chips, status cards, figures, outcomes, compact meeting rows, relationship rows, resources, recently viewed entries, topic detail strips, and linked stat figures.
 - Grouped card map: colored regions of linked cards, with the full description on hover or keyboard focus.

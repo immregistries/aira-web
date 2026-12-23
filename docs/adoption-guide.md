@@ -177,6 +177,7 @@ Use panels, cards, and elevation deliberately:
 | Pattern | Use |
 |---|---|
 | `aira-panel` | General grouped application sections and forms. |
+| `aira-panel aira-fold` | A `<details>` section that folds to one summary line. |
 | `aira-section-card` | Compact dashboard/topic sections with a header and body. |
 | `aira-card` | Repeated content items such as resources or topic summaries. |
 | `aira-card--elevated` | Emphasized or intentionally highlighted cards only. |

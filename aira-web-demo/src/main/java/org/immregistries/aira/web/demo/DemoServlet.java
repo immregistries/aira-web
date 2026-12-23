@@ -755,6 +755,7 @@ public class DemoServlet extends HttpServlet {
       out.println("      <header><h1 class=\"aira-page-title\">Component reference</h1><p class=\"aira-page-intro\">First-release AIRA Web component variants for servlet-generated pages.</p></header>");
       out.println("      <section class=\"aira-panel\"><h2 class=\"aira-section-title\">Buttons</h2><div class=\"aira-action-group\"><button class=\"aira-button aira-button--primary\">Primary</button><button class=\"aira-button aira-button--secondary\">Secondary</button><button class=\"aira-button aira-button--tertiary\">Tertiary</button><button class=\"aira-button aira-button--success\">Success</button><button class=\"aira-button aira-button--danger\">Danger</button><button class=\"aira-button aira-button--ghost\">Ghost</button><a class=\"aira-button aira-button--tertiary\" href=\"#topics\">Tertiary link</a><button class=\"aira-button aira-button--small\">Small</button><button class=\"aira-button aira-button--icon\" aria-label=\"Add\">+</button></div></section>");
       out.println("      <section class=\"aira-panel\"><h2 class=\"aira-section-title\">Badges and tags</h2><div class=\"aira-tag-list\"><span class=\"aira-badge\">Neutral</span><span class=\"aira-badge aira-badge--subtle\">Subtle</span><span class=\"aira-badge aira-badge--info\">Info</span><span class=\"aira-badge aira-badge--success\">Success</span><span class=\"aira-badge aira-badge--warning\">Warning</span><span class=\"aira-badge aira-badge--danger\">Danger</span><span class=\"aira-tag aira-tag--outline\">Outline tag</span></div></section>");
+      renderFoldExample(out);
       renderSearchSuggestionsExample(out);
       renderInlineFormExample(out);
       renderDialogExample(out);
@@ -908,6 +909,37 @@ public class DemoServlet extends HttpServlet {
     out.println("          <p class=\"aira-muted\">With <code>aira-code-block--wrap</code>: long lines wrap.</p>");
     out.println("          <pre class=\"aira-code-block aira-code-block--wrap\" tabindex=\"0\" aria-label=\"Build manifest JSON, wrapped\"><code>" + escaped + "</code></pre>");
     out.println("        </div>");
+    out.println("      </section>");
+  }
+
+  private static void renderFoldExample(PrintWriter out) {
+    out.println("      <section class=\"aira-stack\" aria-labelledby=\"fold-title\">");
+    out.println("        <div><h2 class=\"aira-section-title\" id=\"fold-title\">Folding panel</h2><p class=\"aira-muted\">A panel that folds to one summary line. Links and buttons in the line work without opening or closing it.</p></div>");
+    out.println("        <details class=\"aira-panel aira-fold\">");
+    out.println("          <summary class=\"aira-fold__summary\">");
+    out.println("            <span class=\"aira-visually-hidden\">Meeting details: </span>");
+    out.println("            <strong>Tuesday, January 5, 2027</strong>");
+    out.println("            <span>11:00 AM &ndash; 12:00 PM EST</span>");
+    out.println("            <span class=\"aira-badge aira-badge--success\">Finalized</span>");
+    out.println("            <a class=\"aira-button aira-button--primary aira-button--small\" href=\"#join-online\">Join Online</a>");
+    out.println("            <span>You plan to attend</span>");
+    out.println("            <span>14 attendees</span>");
+    out.println("          </summary>");
+    out.println("          <p>Monthly meeting of the transport workgroup.</p>");
+    out.println("          <section aria-labelledby=\"fold-join-title\"><h3 class=\"aira-subsection-title\" id=\"fold-join-title\">Join</h3><p>Use the online link, or dial in from the invitation.</p></section>");
+    out.println("          <section aria-labelledby=\"fold-roles-title\"><h3 class=\"aira-subsection-title\" id=\"fold-roles-title\">Roles</h3><p>Chair: Avery Morgan. Scribe: Jordan Lee.</p></section>");
+    out.println("        </details>");
+    out.println("        <details class=\"aira-panel aira-fold\">");
+    out.println("          <summary class=\"aira-fold__summary\"><h3 class=\"aira-subsection-title\">Open Items (2)</h3></summary>");
+    out.println("          <ul><li>Confirm the January presenter</li><li>Send the retry policy draft for comment</li></ul>");
+    out.println("        </details>");
+    out.println("        <details class=\"aira-panel aira-fold\" open>");
+    out.println("          <summary class=\"aira-fold__summary\">");
+    out.println("            <h3 class=\"aira-subsection-title\">Presenter invitations (1)</h3>");
+    out.println("            <button class=\"aira-button aira-button--tertiary aira-button--small\" type=\"button\">Copy list</button>");
+    out.println("          </summary>");
+    out.println("          <section aria-labelledby=\"fold-sent-title\"><h4 class=\"aira-subsection-title\" id=\"fold-sent-title\">Sent</h4><p>Sam Rivera, Next steps</p></section>");
+    out.println("        </details>");
     out.println("      </section>");
   }
 
